@@ -3,6 +3,7 @@ import { useState } from "react";
 import Player from "./components/Player";
 import GameBoard from "./components/GameBoard";
 import Log from "./components/Log";
+import GameOver from "./components/GameOver";
 import { WINNING_COMBINATIONS } from "./winning-combinations";
 
 const INITIAL_GAME_BOARD = [
@@ -52,6 +53,8 @@ function App() {
     }
   }
 
+  const hasDraw = gameTurns.length === 9 && !winner;
+
   function handlePlayerClick(rowIndex, colIndex) {
     setGameTurns((prevGameTurns) => {
       const currentPlayer = derivedActivePlayer(prevGameTurns);
@@ -78,7 +81,7 @@ function App() {
             isActive={activePlayer === "O"}
           />
         </ol>
-        {winner && <p id="winner">Winner is {winner}</p>}
+        {(winner || hasDraw) && <GameOver winner={winner} />}
         <GameBoard onSelectCell={handlePlayerClick} board={gameBoard} />
       </div>
       <Log turns={gameTurns} />
