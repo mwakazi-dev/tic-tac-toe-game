@@ -1,20 +1,6 @@
 import { useState } from "react";
 
-const INITIAL_GAME_BOARD = [
-  [null, null, null],
-  [null, null, null],
-  [null, null, null],
-];
-
-function GameBoard({ onSelectCell, turns }) {
-  let gameBoard = INITIAL_GAME_BOARD;
-
-  for (const turn of turns) {
-    const { square, player } = turn;
-    const { row, col } = square;
-    gameBoard[row][col] = player;
-  }
-
+function GameBoard({ onSelectCell, board }) {
   // const [gameBoard, setGameBoard] = useState(INITIAL_GAME_BOARD);
 
   // function handleCellClick(rowIndex, colIndex) {
@@ -28,7 +14,7 @@ function GameBoard({ onSelectCell, turns }) {
   // }
   return (
     <ol id="game-board">
-      {gameBoard.map((row, rowIndex) => (
+      {board.map((row, rowIndex) => (
         <li key={rowIndex}>
           <ol>
             {row.map((playerSymbol, colIndex) => (
